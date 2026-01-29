@@ -106,7 +106,35 @@ public class BoardController {
 		return "board/updateForm"; // 실제 파일명과 매칭
 	}
 	
-
+	@PostMapping("/update") // 오타 수정
+	public String boardUpdate(Board b, Model model) {
+		log.info("boardUpdate board="+b.toString());
+		try {
+			int count = boardService.modify(b);
+			if (count > 0) {
+				model.addAttribute("message", "%s 게시판 수정 성공 했습니다.".formatted(b.getWriter()));
+				return "board/success";
+			}
+			model.addAttribute("board", b);
+		} catch (Exception e) {
+			log.error("게시판 목록 조회 중 오류 발생: ", e); // 에러 로그 기록 필수
+			return "boardList"; // 에러 발생 시 에러 페이지로 유도
+		}
+		model.addAttribute("message", "%s 게시판 수정 실패.".formatted(b.getWriter()));
+		return "board/failed"; // 실제 파일명과 매칭
+	}
+	
+	@GetMapping("/search") // 오타 수정
+	public String boardSearch(String searchType, String keyword, Model model) {
+	    log.info("boardSearch searchType= %s keyword=%s".formatted(searchType, keyword));
+	    try {
+	        List<Board> boardList = boardService.search(searchType, keyword);
+	        model.addAttribute("boardList", boardList); // 이름 일치 시킴
+	    } catch (Exception e) {
+	        log.error("게시판 목록 조회 중 오류 발생: ", e); // 에러 로그 기록 필수
+	        return "boardList"; // 에러 발생 시 에러 페이지로 유도
+	    }
+	    return "board/boardList"; // 실제 파일명과 매칭
 	}
 	
 }
