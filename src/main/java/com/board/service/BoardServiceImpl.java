@@ -51,24 +51,6 @@ public class BoardServiceImpl implements BoardService {
 		return count;
 	}
 
-	@Override
-	public List<Board> list() throws Exception {
-		List<Board> boardList = boardRepository.findAll(Sort.by(Direction.DESC, "no"));
-		return boardList;
-	}
-
-	@Override
-	@Transactional(readOnly = true)
-	public List<Board> search(String searchType, String keyword) throws Exception {
-		// searchType = {content, writer,title}
-		if (searchType.equals("content")) {
-			return boardRepository.findByContentContaining(keyword);
-		}else if(searchType.equals("writer")) {
-			return boardRepository.findByWriterContaining(keyword);
-		}else if(searchType.equals("title")) {
-			return boardRepository.findByTitleContaining(keyword);
-		}else {
-			return boardRepository.findByTitleContaining(keyword);
 		}
 	}
 
